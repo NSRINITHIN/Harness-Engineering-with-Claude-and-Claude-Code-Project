@@ -36,7 +36,7 @@ Model: claude-haiku-4-5-20251001
 Fixtures processed: 8
 Total cost: $0.1311 USD
 
-Routing decisions: 3 routed + 5 escalated
+Routing decisions: 4 routed + 4 escalated
 Token counts per claim: 6,162 → 21,207 input tokens
 Latency: 5.0 → 13.6 seconds per claim
 ```

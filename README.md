@@ -18,7 +18,7 @@ This submission includes real API run outputs from all four systems, complete te
 
 ### 1. **REFLECTION_BRIEF.md** (Main Deliverable)
 20 questions with concrete evidence citations:
-- **Q1-4:** System 1 (Claims Intake) — 30 tests passed, 3 routed + 5 escalated, $0.1311 total
+- **Q1-4:** System 1 (Claims Intake) — 30 tests passed, 4 routed + 4 escalated, $0.1311 total
 - **Q5-7:** System 2 (Context Strategy) — 28 tests passed + 2 skipped, 56.4% token reduction (38,708 → 16,875)
 - **Q8-10:** System 3 (Claude Code Config) — 35 tests passed, path-scoped rules validated
 - **Q11-13:** System 4 (Shift Monitor) — 33 tests passed, indexed SQL queries, ~5KB hot state
@@ -61,7 +61,7 @@ Harness-Engineering-with-Claude-and-Claude-Code-Project/
 ├── evidence/                        📊 All test artifacts & run outputs
 │   ├── 1-claims-intake/
 │   │   ├── runs/20261130_050640/
-│   │   │   ├── summary.md           (3 routed, 5 escalated, $0.1311)
+│   │   │   ├── summary.md           (4 routed, 4 escalated, $0.1311)
 │   │   │   └── claim_*.jsonl        (8 claim traces)
 │   │   └── test_output.log          (30 tests passed)
 │   │
@@ -88,7 +88,7 @@ Harness-Engineering-with-Claude-and-Claude-Code-Project/
 ## ✨ Key Evidence
 
 ### System 1: Claims Intake Agent (stop_reason Loop)
-- **30 tests passed** | **3 routed, 5 escalated** | **$0.1311 total cost**
+- **30 tests passed** | **4 routed, 4 escalated** | **$0.1311 total cost**
 - Evidence: `evidence/1-claims-intake/runs/20261130_050640/`
   - 8 claim traces showing stop_reason transitions (tool_use → end_turn)
   - Token usage: 6,162 to 21,207 input tokens per claim
