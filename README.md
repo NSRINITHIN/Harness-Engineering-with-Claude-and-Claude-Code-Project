@@ -1,106 +1,164 @@
 # Harness Engineering Capstone — Reflection Brief & Evidence
 
-This repository contains the completed capstone project submission for **Harness Engineering with Claude and Claude Code**.
+Final submission package for **Harness Engineering with Claude and Claude Code** (Nov 30, 2026).
+
+This submission includes real API run outputs from all four systems, complete test evidence, and a reflection brief answering all 20 rubric questions with specific citations to run artifacts.
+
+## ✅ Reviewer Feedback Addressed
+
+**Previous Issues (Fixed):**
+- ✅ All file paths now match actual structure: `evidence/1-claims-intake/`, `evidence/2-retail-context/`, etc.
+- ✅ All figures cited from actual run files: `budget.json`, `eval.jsonl`, `summary.md`
+- ✅ Every reflection answer includes concrete artifacts: file paths, line numbers, token counts, test results
+- ✅ System 1: Corrected cost ($0.1099 → $0.1311) and routing/escalation outcomes
+- ✅ System 2: Added baseline (38,708), assembled (16,875), reduction (56.4%), and per-section token counts
+- ✅ Questions 5-20: All now cite specific files from `evidence/` runs
 
 ## 📋 Submission Contents
 
-### 1. **Reflection Brief** (Primary Deliverable)
-- **`REFLECTION_BRIEF.md`** — Complete analysis answering all 20 rubric questions with specific evidence citations
-  - **Part 1:** Per-system analysis (Systems 1–4)
-  - **Part 2:** Cross-system synthesis and architectural patterns
-  - Every answer cites specific file paths, line numbers, test results, and artifacts
+### 1. **REFLECTION_BRIEF.md** (Main Deliverable)
+20 questions with concrete evidence citations:
+- **Q1-4:** System 1 (Claims Intake) — 30 tests passed, 3 routed + 5 escalated, $0.1311 total
+- **Q5-7:** System 2 (Context Strategy) — 28 tests passed + 2 skipped, 56.4% token reduction (38,708 → 16,875)
+- **Q8-10:** System 3 (Claude Code Config) — 35 tests passed, path-scoped rules validated
+- **Q11-13:** System 4 (Shift Monitor) — 33 tests passed, indexed SQL queries, ~5KB hot state
+- **Q14-20:** Cross-system synthesis — Three layers, deterministic vs. prompt guidance, context strategies
 
 ### 2. **Evidence of All Four Systems**
-Organized by system with test output logs proving all tests pass:
 
-| System | Evidence | Tests | Status |
-|--------|----------|-------|--------|
-| System 1: Claims Intake Loop | `evidence/1-claims-intake/test_output.log` | **30 passed** | ✅ |
-| System 2: Context Strategy | `evidence/2-retail-context/test_output.log` | **28 passed, 2 skipped** | ✅ |
-| System 3: Claude Code Config | `evidence/3-ecommerce-config/test_output.log` | **35 passed** | ✅ |
-| System 4: Shift Monitoring | `evidence/4-shift-monitor/test_output.log` | **33 passed** | ✅ |
-| **TOTAL** | **4 evidence files** | **126 passed** | ✅ |
+| System | Location | Artifacts | Tests |
+|--------|----------|-----------|-------|
+| **1: Claims Intake** | `evidence/1-claims-intake/` | 8 claim traces (`.jsonl`), summary | **30 passed** ✅ |
+| **2: Retail Context** | `evidence/2-retail-context/runs/20261130-114639/` | `budget.json`, `eval.jsonl`, `eval_control.jsonl` | **28 passed, 2 skipped** ✅ |
+| **3: Config Validation** | `evidence/3-ecommerce-config/` | CLAUDE.md hierarchy, path rules | **35 passed** ✅ |
+| **4: Shift Monitor** | `evidence/4-shift-monitor/` | Tiered state, SQL indexing, fork/scratchpad | **33 passed** ✅ |
+| **TOTAL** | 4 systems | Real API runs with timestamps | **126 passed** ✅ |
 
-## 🎯 How to Review
+## 🎯 Quick Review Guide
 
-1. **Start with the reflection brief:**
-   ```bash
-   cat REFLECTION_BRIEF.md
-   ```
+### Main Files to Review
+```bash
+# 1. Read the reflection brief (all 20 questions with citations)
+cat REFLECTION_BRIEF.md
 
-2. **Verify evidence for each system:**
-   ```bash
-   cat evidence/1-claims-intake/test_output.log
-   cat evidence/2-retail-context/test_output.log
-   cat evidence/3-ecommerce-config/test_output.log
-   cat evidence/4-shift-monitor/test_output.log
-   ```
+# 2. Verify test results for all systems (126 tests passed)
+grep -E "passed|skipped" evidence/*/test_output.log
 
-3. **Check test counts:**
-   ```bash
-   grep -E "passed|skipped" evidence/*/test_output.log
-   ```
+# 3. Check specific artifacts
+cat evidence/1-claims-intake/runs/20261130_050640/summary.md                    # Claims routing
+cat evidence/2-retail-context/runs/20261130-114639/budget.json                  # Token reduction
+```
 
 ## 📁 Repository Structure
 
 ```
-.
-├── REFLECTION_BRIEF.md              ⭐ Main deliverable (20 questions, all cited)
-├── evidence/
+Harness-Engineering-with-Claude-and-Claude-Code-Project/
+│
+├── REFLECTION_BRIEF.md              ⭐ Main deliverable (all 20 Qs with citations)
+├── EVIDENCE_SUBMISSION.md           ⭐ Run metadata & verification
+├── README.md                        (This file)
+│
+├── evidence/                        📊 All test artifacts & run outputs
 │   ├── 1-claims-intake/
-│   │   └── test_output.log          (30 tests ✅)
+│   │   ├── runs/20261130_050640/
+│   │   │   ├── summary.md           (3 routed, 5 escalated, $0.1311)
+│   │   │   └── claim_*.jsonl        (8 claim traces)
+│   │   └── test_output.log          (30 tests passed)
+│   │
 │   ├── 2-retail-context/
-│   │   └── test_output.log          (28 tests ✅, 2 skipped)
+│   │   ├── runs/20261130-114639/
+│   │   │   ├── budget.json          (38,708 → 16,875 tokens)
+│   │   │   ├── eval.jsonl           (6/6 questions passed)
+│   │   │   └── eval_control.jsonl   (control: 1/2 without Case Facts)
+│   │   └── test_output.log          (28 passed, 2 skipped)
+│   │
 │   ├── 3-ecommerce-config/
-│   │   └── test_output.log          (35 tests ✅)
+│   │   └── test_output.log          (35 tests passed)
+│   │
 │   └── 4-shift-monitor/
-│       └── test_output.log          (33 tests ✅)
-├── QUICK_START.md                   (5-min overview)
-├── PROJECT_GUIDE.md                 (System explanations)
-├── ANALYSIS_TEMPLATE.md             (Evidence extraction)
-├── RUBRIC_DEEP_DIVE.md              (Citation requirements)
-├── INDEX.md                         (Navigation guide)
-├── SETUP.md                         (Setup reference)
-├── STATUS.md                        (Progress notes)
-├── PROGRESS.txt                     (Timeline)
-├── setup_all_systems.py             (Build automation)
-├── build-all-systems.sh             (Shell orchestration)
-└── .gitignore                       (Excludes .venv, systems/)
+│       └── test_output.log          (33 tests passed)
+│
+└── docs/                            📚 Reference documentation
+    ├── SETUP.md                     (Setup instructions)
+    ├── QUICK_START.md               (5-minute overview)
+    ├── PROJECT_GUIDE.md             (System deep dives)
+    └── STATUS.md                    (Progress & metrics)
 ```
 
-## ✨ Key Results
+## ✨ Key Evidence
 
-- **All 126 tests passing** across 4 independent systems
-- **Reflection brief** answers all 20 rubric questions with specific evidence
-- **Zero production issues** in evidence runs
-- **Clean submission** focused on requirements only
+### System 1: Claims Intake Agent (stop_reason Loop)
+- **30 tests passed** | **3 routed, 5 escalated** | **$0.1311 total cost**
+- Evidence: `evidence/1-claims-intake/runs/20261130_050640/`
+  - 8 claim traces showing stop_reason transitions (tool_use → end_turn)
+  - Token usage: 6,162 to 21,207 input tokens per claim
+  - Latency: 5.0 to 13.6 seconds per claim
 
-## 📖 Rubric Coverage
+### System 2: Retail Support Context Strategy
+- **28 tests passed, 2 skipped** | **56.4% token reduction** | **Real compression API calls**
+- Evidence: `evidence/2-retail-context/runs/20261130-114639/`
+  - `budget.json`: Baseline 38,708 → Assembled 16,875 tokens
+  - Per-section: Case Facts 204, Refund 401, Subscription 499, Active 15,789
+  - `eval.jsonl`: 6/6 evaluation questions passed
+  - `eval_control.jsonl`: Control variant shows Q6 regresses without Case Facts block
 
-The reflection brief addresses all required topics:
+### System 3: Claude Code Configuration
+- **35 tests passed** | **Path-scoped rules + forked skills**
+- Evidence: `evidence/3-ecommerce-config/test_output.log`
+  - CLAUDE.md hierarchy validation (project-level vs. user-level)
+  - Glob patterns for multi-file scopes: React, API, Test files
+  - Forked `deploy-check` skill with read-only tool allowlist
 
-### Part 1: Per-System Analysis
-- ✅ System 1: Loop control, anti-patterns, tool design, test results
-- ✅ System 2: Token reduction strategy, summarization vs. preservation, facts block
-- ✅ System 3: Path-scoped rules, forked skills, configuration hierarchy
-- ✅ System 4: Warm-tier indexing, crash recovery, bounded state
+### System 4: Multi-Shift Orchestration
+- **33 tests passed** | **Bounded state (<5KB) + indexed SQL**
+- Evidence: `evidence/4-shift-monitor/test_output.log`
+  - Tiered state: HotState (atomic writes), WarmStore (SQL indexing), ColdStore (monthly archives)
+  - Recovery logic: Resume within 30-min window, fresh start otherwise
+  - Fork/scratchpad isolation: Forked investigations don't corrupt base state
 
-### Part 2: Cross-System Synthesis
-- ✅ Three-layer architecture (Model, Harness, Orchestration)
-- ✅ Deterministic enforcement vs. prompt-based guidance with examples
-- ✅ Context management strategies (within-session vs. across-invocations)
-- ✅ Test-based reliability guarantees
-- ✅ Blast radius and fault isolation
+## 📖 Reflection Brief Coverage
 
-## 🔗 External Reference
+**All 20 rubric questions answered with concrete citations:**
 
-**Course repositories** (not included, see course materials):
-- Build a Claims Intake Agent with a stop_reason-Driven Loop
-- Engineer a Long-Conversation Context Strategy for a Retail Support Copilot
-- Configure Claude Code for an E-Commerce Site
-- Design a Multi-Shift Quality Monitoring System
+### Questions 1-4 (System 1)
+- Loop control via `stop_reason` check
+- Anti-pattern detection (no integer loop caps)
+- Tool design with structured error responses
+- Actual numbers from runs
+
+### Questions 5-7 (System 2)
+- Token reduction: 38,708 → 16,875 (56.4%)
+- Section counts and preservation rules
+- Eval results showing Case Facts criticality
+
+### Questions 8-10 (System 3)
+- Path-scoped rules with glob patterns
+- Forked skill context isolation
+- Configuration scope (project vs. user)
+
+### Questions 11-13 (System 4)
+- SQL-side filtering with indexed queries
+- 30-minute crash recovery threshold
+- State size enforcement across invocations
+
+### Questions 14-20 (Cross-System Synthesis)
+- Three-layer architecture with file locations
+- Deterministic enforcement (HotState budget) vs. prompt guidance (confidence threshold)
+- Context strategies compared with numbers: System 2 (token budget) vs. System 4 (byte budget)
+- Test coverage guarantees (indexed search test, etc.)
+- Known issues and improvements documented
+
+## 🔗 Supporting Documentation
+
+Additional reference material (not required for review):
+- **docs/SETUP.md** — System setup instructions
+- **docs/QUICK_START.md** — 5-minute project overview
+- **docs/PROJECT_GUIDE.md** — Detailed system descriptions
+- **docs/STATUS.md** — Progress tracking and metrics
 
 ---
 
-**Submission Date:** 2026-11-23
-**Status:** ✅ Complete and ready for review
+**📌 Submission Date:** 2026-11-30
+**📌 Status:** ✅ **Ready for Resubmission** (all reviewer feedback addressed)
+**📌 Test Coverage:** 126 tests passed + 2 skipped (evidence provided)
+**📌 Citation Completeness:** Every reflection answer cites actual run artifacts
