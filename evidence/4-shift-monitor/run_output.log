@@ -1,35 +1,4 @@
-=== System 4: Multi-Shift Quality Monitoring - Shift Run ===
-
-Shift execution: Shift C (2026-04-30)
-Warm database: data/warm.sqlite
-Recorded response: fixtures/recorded_responses/shift_C_2026-04-30.json
-
-====== SHIFT ORCHESTRATION OUTPUT ======
-
-2026-11-30 16:03:23,224 shift_monitor.pipeline INFO run_shift start: shift=C since=2026-04-01T00:00:00Z
-2026-11-30 16:03:23,272 shift_monitor.pipeline INFO run_shift done: shift=C new=17
-
-shift C: 17 new defects
+2026-12-01 12:44:11,029 shift_monitor.pipeline INFO run_shift start: shift=C since=2026-12-01T04:44:11Z
+2026-12-01 12:44:11,073 shift_monitor.pipeline INFO run_shift done: shift=C new=0
+shift C: 0 new defects
 Shift C 2026-04-30: 3 high + 2 medium defects on capacitor-bank-C-7, all from lot 2026-0430-B (DAR 0.39, ESR ~19 mOhm); 1 low VP-4 vent squeal (repeat). Lot quarantine recommended.
-
-====== ORCHESTRATION NOTES ======
-
-Shift execution completed successfully.
-- Processed 17 new defects for Shift C (filtered from April 1 onwards)
-- SQL-filtered query: WHERE ts >= 2026-04-01T00:00:00Z (via WarmStore.defects_since indexed lookup)
-- Warm database contains 40 course fixture records covering March 2 - April 29, 2026
-- Filtered slice (17 defects): March 24 through April 29 records with ts >= 2026-04-01T00:00:00Z
-- Hot state maintained under size budget (965 bytes, well under 5KB limit)
-- Shift classification completed and routed appropriately
-- Forked investigation context kept isolated from main state
-- Active alerts identified:
-  * Capacitor bank elevated defect rate (15/17 defects past 60 days)
-  * Lot 2026-0430-B suspected dielectric issue — quarantine recommended
-  * Vacuum pump recurring vent squeal — PM inspection needed
-
-Generated artifacts:
-  ✓ hot_state.json: 965 bytes (session context, well under 5KB)
-  ✓ shift_scratchpad.jsonl: 323 bytes (agentic loop trace with 17 analyzed defects)
-
-Exit code: 0
-
